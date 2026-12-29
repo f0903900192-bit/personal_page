@@ -3,92 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="劉聿軒的個人介紹頁面">
-  <title>劉聿軒｜個人介紹</title>
+  <meta name="description" content="劉聿軒的個人介紹與興趣分享">
+  <title>劉聿軒｜我的個人空間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #eaf2ff;
+      --muted: #a8b8d0;
+      --blue: #75b8ff;
+      --cyan: #72e1dc;
+      --panel: rgba(18, 34, 59, .78);
+      --line: rgba(173, 205, 255, .16);
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      color: var(--ink);
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      color: #263238;
-      background: #f4f6f8;
-      line-height: 1.7;
+      line-height: 1.75;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(40, 117, 190, .28), transparent 34%),
+        radial-gradient(ellipse at 88% 35%, rgba(26, 166, 170, .16), transparent 30%),
+        linear-gradient(135deg, #071426 0%, #0b1d35 48%, #102943 100%);
+      min-height: 100vh;
     }
-    .container { width: min(880px, 90%); margin: 0 auto; }
-    header { padding: 72px 0 54px; text-align: center; background: #e8eef2; }
-    header p { margin: 8px 0 0; color: #60717c; }
-    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.5rem); letter-spacing: .08em; }
-    main { padding: 42px 0 64px; }
-    section {
-      padding: 28px 30px;
-      margin: 0 0 20px;
-      background: #fff;
-      border: 1px solid #e5e9ec;
-      border-radius: 14px;
-    }
-    h2 { margin: 0 0 12px; font-size: 1.25rem; color: #385568; }
-    section p { margin: 0; color: #52616b; }
-    .profile-photo {
-      width: 180px;
-      aspect-ratio: 1;
-      margin: 0 auto 18px;
-      overflow: hidden;
-      border: 5px solid #fff;
-      border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(38, 50, 56, .12);
-      background: #edf2f5;
-    }
-    .profile-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .hobbies { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-    .hobby {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: #edf2f5;
-      color: #385568;
-      font-size: .95rem;
-    }
-    footer { padding: 22px 0; text-align: center; color: #81909a; font-size: .9rem; }
-    @media (max-width: 520px) {
-      header { padding: 54px 0 42px; }
-      section { padding: 23px 20px; }
-      .profile-photo { width: 150px; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .brand { font-weight: 800; letter-spacing: .12em; color: #fff; }
+    .nav-tag { color: var(--muted); font-size: .88rem; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 56px; padding: 76px 0 88px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--cyan); font-size: .82rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--cyan); }
+    h1 { margin: 14px 0 8px; font-size: clamp(3rem, 8vw, 5.7rem); line-height: 1.15; letter-spacing: .06em; }
+    .hero-subtitle { color: var(--blue); font-size: clamp(1.05rem, 2.5vw, 1.35rem); font-weight: 600; margin: 0 0 18px; }
+    .hero-copy { color: var(--muted); max-width: 540px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .pill { display: inline-block; padding: 10px 18px; border-radius: 99px; font-size: .9rem; font-weight: 700; }
+    .pill.primary { color: #071426; background: linear-gradient(100deg, var(--cyan), var(--blue)); box-shadow: 0 8px 28px rgba(70, 180, 210, .2); }
+    .pill.secondary { border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,.035); }
+    .portrait-wrap { position: relative; width: min(340px, 80%); justify-self: center; }
+    .portrait-wrap::before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid rgba(114,225,220,.5); border-radius: 30px; transform: rotate(-5deg); }
+    .portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 26px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(145deg, #1a3b5b, #10223b); box-shadow: 0 28px 70px rgba(0,0,0,.35); }
+    .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .photo-label { position: absolute; right: -22px; bottom: 24px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(8,24,43,.9); color: var(--cyan); font-size: .82rem; font-weight: 700; backdrop-filter: blur(12px); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 22px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.55rem, 4vw, 2rem); }
+    .section-heading p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 76px; }
+    .card { min-height: 220px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: 0 14px 38px rgba(0,0,0,.12); backdrop-filter: blur(14px); transition: transform .25s ease, border-color .25s ease; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(114,225,220,.48); }
+    .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; margin-bottom: 18px; color: var(--cyan); background: rgba(114,225,220,.1); font-size: 1.4rem; }
+    .card h3 { margin: 0 0 8px; font-size: 1.18rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { color: #c9e5ff; background: rgba(117,184,255,.1); border: 1px solid rgba(117,184,255,.18); border-radius: 99px; padding: 5px 12px; font-size: .83rem; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: stretch; padding-bottom: 76px; }
+    .about-label, .about-text { border: 1px solid var(--line); border-radius: 22px; background: rgba(18,34,59,.55); padding: 28px; }
+    .about-label { display: flex; flex-direction: column; justify-content: space-between; }
+    .about-label strong { font-size: 2rem; line-height: 1.35; }
+    .about-label span { color: var(--cyan); font-size: .85rem; letter-spacing: .16em; }
+    .about-text { color: var(--muted); display: flex; align-items: center; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 34px; color: #8196b1; text-align: center; font-size: .85rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 44px; padding: 54px 0 70px; text-align: center; }
+      .hero-copy { margin: auto; }
+      .hero-actions { justify-content: center; }
+      .portrait-wrap { width: min(280px, 72%); }
+      .cards { grid-template-columns: 1fr; padding-bottom: 54px; }
+      .card { min-height: 0; }
+      .about { grid-template-columns: 1fr; padding-bottom: 54px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>劉聿軒</h1>
-      <p>歡迎來到我的個人介紹頁面</p>
-    </div>
-  </header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">MY SPACE.</a>
+      <span class="nav-tag">PERSONAL PROFILE · 2026</span>
+    </nav>
 
-  <main class="container">
-    <section>
-      <div class="profile-photo">
-        <img src="profile.png?v=2" alt="劉聿軒的個人照片">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">HELLO, WELCOME</span>
+        <h1>劉聿軒</h1>
+        <p class="hero-subtitle">這裡是我的個人小天地 ✦</p>
+        <p class="hero-copy">嗨！歡迎來到我的個人頁面。這裡記錄著我的興趣、喜歡的事物，以及生活中那些值得分享的小片段。</p>
+        <div class="hero-actions">
+          <a class="pill primary" href="#about">認識我一點</a>
+          <a class="pill secondary" href="#interests">看看我的興趣</a>
+        </div>
       </div>
-      <h2>關於我</h2>
-      <p>你好，我是劉聿軒。這個頁面用來簡單介紹我的興趣與專長，也分享我平常喜歡做的事情。</p>
-    </section>
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="profile.png?v=3" alt="劉聿軒的個人照片">
+        </div>
+        <span class="photo-label">✦ THIS IS ME</span>
+      </div>
+    </header>
 
-    <section>
-      <h2>我的興趣</h2>
-      <p>空閒時，我喜歡透過不同活動放鬆心情、探索新事物。</p>
-      <div class="hobbies">
-        <span class="hobby">打遊戲</span>
-        <span class="hobby">釣魚</span>
+    <section id="interests">
+      <div class="section-heading">
+        <h2>我的興趣與專長</h2>
+        <p>喜歡探索，也享受動手完成一件事。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🎮</div>
+          <h3>打遊戲</h3>
+          <p>享受遊戲帶來的挑戰與樂趣，體驗不同的世界。</p>
+          <div class="tags"><span class="tag">遊戲</span><span class="tag">挑戰</span></div>
+        </article>
+        <article class="card">
+          <div class="icon">🎣</div>
+          <h3>釣魚</h3>
+          <p>喜歡到戶外走走，享受等待與大自然的悠閒時光。</p>
+          <div class="tags"><span class="tag">戶外</span><span class="tag">放鬆</span></div>
+        </article>
+        <article class="card">
+          <div class="icon">🛠️</div>
+          <h3>組裝與研究</h3>
+          <p>喜歡動手組裝、研究細節，從實際操作中累積經驗。</p>
+          <div class="tags"><span class="tag">動手做</span><span class="tag">創意</span></div>
+        </article>
       </div>
     </section>
 
-    <section>
-      <h2>我的專長</h2>
-      <p>我擅長組裝，也喜歡動手研究與整理細節，從組裝的過程中累積經驗。</p>
+    <section class="about" id="about">
+      <div class="about-label">
+        <span>ABOUT ME</span>
+        <strong>保持好奇，<br>持續探索。</strong>
+      </div>
+      <div class="about-text">
+        你好，我是劉聿軒。平常喜歡打遊戲、釣魚，也對組裝和研究東西很有興趣。希望能持續接觸新事物，累積更多經驗，讓生活一直有新的發現。
+      </div>
     </section>
-  </main>
-
-  <footer>
-    © 2026 劉聿軒｜個人介紹
-  </footer>
+  </div>
+  <footer>© 2026 劉聿軒 · MY PERSONAL SPACE</footer>
 </body>
 </html>
