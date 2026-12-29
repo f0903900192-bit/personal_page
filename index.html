@@ -28,6 +28,17 @@
     }
     h2 { margin: 0 0 12px; font-size: 1.25rem; color: #385568; }
     section p { margin: 0; color: #52616b; }
+    .profile-photo {
+      width: 180px;
+      aspect-ratio: 1;
+      margin: 0 auto 18px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(38, 50, 56, .12);
+      background: #edf2f5;
+    }
+    .profile-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .hobbies { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
     .hobby {
       padding: 9px 16px;
@@ -40,6 +51,7 @@
     @media (max-width: 520px) {
       header { padding: 54px 0 42px; }
       section { padding: 23px 20px; }
+      .profile-photo { width: 150px; }
     }
   </style>
 </head>
@@ -53,6 +65,9 @@
 
   <main class="container">
     <section>
+      <div class="profile-photo">
+        <img src="profile.png" alt="劉聿軒的個人照片">
+      </div>
       <h2>關於我</h2>
       <p>你好，我是劉聿軒。這個頁面用來簡單介紹我的興趣與專長，也分享我平常喜歡做的事情。</p>
     </section>
